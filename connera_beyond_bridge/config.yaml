@@ -1,0 +1,34 @@
+name: "Connera Beyond Bridge (local)"
+version: "2.0.0"
+slug: "connera_beyond_bridge"
+description: "Lee el inversor Connera Beyond por la red local y lo publica en MQTT, sin nube"
+url: "https://github.com/josehumbertoco/connera-beyond-bridge"
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+services:
+  - mqtt:want
+map:
+  - type: share
+    read_only: false
+options:
+  inverter_port: 8899
+  mppt_channels: 2
+  price_per_kwh: 0
+  idle_voltage: 150
+  stale_minutes: 25
+  log_level: info
+schema:
+  inverter_host: str
+  inverter_port: port
+  mppt_channels: int(1,4)
+  price_per_kwh: float(0,)
+  idle_voltage: int(50,1000)
+  stale_minutes: int(12,120)
+  log_level: list(debug|info|warning|error)
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_user: str?
+  mqtt_password: password?

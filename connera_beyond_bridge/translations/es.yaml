@@ -1,0 +1,12 @@
+configuration:
+  inverter_host: {name: IP o nombre del inversor, description: Dirección del módulo WiFi del inversor en tu red. Resérvala en el router.}
+  inverter_port: {name: Puerto, description: 8899 de fábrica.}
+  mppt_channels: {name: Canales MPPT, description: Entradas con paneles conectados.}
+  price_per_kwh: {name: Precio por kWh, description: Para calcular income_total. 0 lo desactiva.}
+  idle_voltage: {name: Voltaje mínimo con sol, description: Si un MPPT lo alcanza y el inversor sigue en 0 W se avisa de una posible falla.}
+  stale_minutes: {name: Minutos sin datos, description: Tiempo sin lecturas para considerar perdida la señal.}
+  log_level: {name: Nivel de registro}
+  mqtt_host: {name: Broker MQTT, description: Vacío para usar el de Home Assistant.}
+  mqtt_port: {name: Puerto MQTT}
+  mqtt_user: {name: Usuario MQTT}
+  mqtt_password: {name: Contraseña MQTT}
