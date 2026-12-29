@@ -41,7 +41,10 @@ def test_end_to_end(tmp_path):
     subprocess.run([BROKER.replace("sbin", "bin") + "_passwd", "-b", "-c", f"{tmp_path}/pw", "addons", "x"], check=True)
     os.chmod(tmp_path, 0o755)
     os.chmod(tmp_path / "pw", 0o644)
-    broker = subprocess.Popen([BROKER, "-c", f"{tmp_path}/m.conf"], stderr=subprocess.DEVNULL)
+    # Copia del binario: el perfil AppArmor de Ubuntu impide al instalado leer tmp_path
+    exe = shutil.copy(BROKER, tmp_path / "broker")
+    broker_log = open(tmp_path / "broker.log", "w+")
+    broker = subprocess.Popen([exe, "-c", f"{tmp_path}/m.conf"], stdout=broker_log, stderr=broker_log)
 
     class Supervisor(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
@@ -67,7 +70,7 @@ def test_end_to_end(tmp_path):
     cli.username_pw_set("addons", "x")
     cli.on_message = lambda c, u, m: seen.__setitem__(m.topic, m.payload.decode())
     cli.on_connect = lambda c, *a: c.subscribe("#", 1)
-    assert wait(lambda: socket.socket().connect_ex(("127.0.0.1", port)) == 0)
+    assert wait(lambda: socket.socket().connect_ex(("127.0.0.1", port)) == 0), (tmp_path / "broker.log").read_text()
     cli.connect("127.0.0.1", port)
     cli.loop_start()
     # Lo que dejo retenido la 1.x
